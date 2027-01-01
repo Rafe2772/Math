@@ -1,0 +1,22 @@
+{
+  "id": "/Math/",
+  "name": "رياضيات ببساطة",
+  "short_name": "رياضيات ببساطة",
+  "description": "تعلم الرياضيات من الصف الأول الابتدائي حتى الثالث الإعدادي",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/Math/",
+  "scope": "/Math/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7faff",
+  "theme_color": "#123b72",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
