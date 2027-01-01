@@ -16,7 +16,7 @@ on:
       - ".github/workflows/build-android.yml"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -83,10 +83,12 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: Math-Bebasata-Android-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
-          if-no-files-found: error
-          retention-days: 30
+      - name: Upload APK as a direct download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="android-build-${GITHUB_RUN_NUMBER}"
+          gh release create "$TAG" android/app/build/outputs/apk/debug/app-debug.apk \
+            --title "مستر الرياضيات - APK ${GITHUB_RUN_NUMBER}" \
+            --notes "ملف تثبيت أندرويد مباشر بصيغة APK. نزّل app-debug.apk وثبّته على الهاتف." \
+            --prerelease
