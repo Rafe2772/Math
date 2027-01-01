@@ -1,40 +1,73 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#082c61"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#082c61">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <meta name="description" content="مستر الرياضيات - تعلم وتدرب وتفوق في الرياضيات">
 <title>مستر الرياضيات</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body class="app-shell">
 <header class="app-bar">
-  <button class="icon-button" id="menuToggle" aria-label="القائمة">☰</button>
-  <div class="app-bar-title">مستر الرياضيات</div>
-  <button class="icon-button" aria-label="الإشعارات">♧</button>
+  <button class="icon-button menu-trigger" id="menuToggle" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+  <a class="app-bar-brand" href="#home" aria-label="الرئيسية"><span class="mini-pi">π</span><span>مستر الرياضيات</span></a>
+  <a class="header-home" href="#grades" aria-label="اختيار الصف">⌂</a>
 </header>
-<main class="dashboard">
+<nav class="main-nav" id="mainNav" hidden aria-label="القائمة الرئيسية">
+  <a href="#home">الرئيسية</a>
+  <a href="#grades">اختيار الصف</a>
+  <a href="#primary">المرحلة الابتدائية</a>
+  <a href="#preparatory">المرحلة الإعدادية</a>
+  <a href="#about">عن التطبيق</a>
+</nav>
+<main class="dashboard" id="home">
   <section class="dashboard-hero">
-    <div class="teacher-frame"><div class="teacher-placeholder">مـ</div></div>
-    <div class="dashboard-brand"><h1>رياضيات</h1><div class="gold-ribbon">ببساطة</div><p>تعلم .. تدرب .. تتفوق</p></div>
-    <div class="math-decoration graph">y<br>⌁<br>x</div>
-    <div class="math-decoration equation">a² + b² = c²</div>
+    <div class="hero-mark"><span>π</span><small>رياضيات</small></div>
+    <div class="dashboard-brand">
+      <span class="hero-kicker">رحلتك نحو التفوق تبدأ هنا</span>
+      <h1>مستر الرياضيات</h1>
+      <div class="gold-ribbon">رياضيات ببساطة</div>
+      <p>افهم الفكرة · تدرب بإيدك · حقق التفوق</p>
+    </div>
+    <div class="hero-equation" aria-hidden="true">x² + y²</div>
   </section>
+
+  <section class="welcome-strip">
+    <div><strong>أهلاً بيك يا بطل!</strong><span>اختار صفك الدراسي علشان نبدأ رحلة التعلم.</span></div>
+    <span class="welcome-icon">✦</span>
+  </section>
+
   <section class="grade-picker" id="grades">
+    <div class="section-heading" id="primary">
+      <div><span class="section-kicker">المرحلة الأولى</span><h2>المرحلة الابتدائية</h2></div>
+      <span class="section-count">٦ صفوف</span>
+    </div>
     <div class="grade-grid app-grade-grid" id="primaryGrades"></div>
+
+    <div class="section-heading prep-heading" id="preparatory">
+      <div><span class="section-kicker">المرحلة الثانية</span><h2>المرحلة الإعدادية</h2></div>
+      <span class="section-count">٣ صفوف</span>
+    </div>
     <div class="grade-grid app-grade-grid" id="prepGrades"></div>
   </section>
+
   <div class="selection-message" id="selectionMessage">اختار صفك وابدأ رحلة التفوق</div>
   <section class="learning-panel" id="learningPanel" aria-live="polite" hidden></section>
-  <nav class="app-bottom-nav">
-    <a href="#grades"><span>⚙</span>الإعدادات</a>
-    <a href="#about"><span>ⓘ</span>حول التطبيق</a>
-    <a href="#grades"><span>★</span>تقييم التطبيق</a>
-    <a href="#grades"><span>▥</span>متابعة الأداء</a>
-  </nav>
-  <section id="about" class="app-about"><span>إعداد وتقديم</span><strong>مستر/ محمد رافع عبدالله عبدالونيس</strong></section>
+
+  <section class="about-card" id="about">
+    <span class="about-symbol">π</span>
+    <div><span>إعداد وتقديم</span><strong>مستر/ محمد رافع عبدالله عبدالونيس</strong><small>معاك خطوة بخطوة لحد التفوق</small></div>
+  </section>
+  <footer class="app-footer">مستر الرياضيات <span>•</span> تعلم ببساطة.. تفوق بثقة</footer>
 </main>
 <script src="app.js"></script>
-</body></html>
+</body>
+</html>
