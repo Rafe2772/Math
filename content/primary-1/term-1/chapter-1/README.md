@@ -6,7 +6,7 @@
 ## المراجع المعتمدة
 
 1. **كتاب الطالب – وزارة التربية والتعليم والتعليم الفني – 2026–2027**  
-   نسخة PDF التي تم فحصها: https://gate.natega4dk.net/files/moe/Math_Ar_prim1_t1.pdf  
+   نسخة PDF التي تم فحصها: https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary1/Term1/StudentBook/Math_Ar_prim1_t1.pdf  
    بيانات الطبعة داخل الكتاب: 2026–2027، ورقم الإيداع 2026/9978.  
    فهرس الكتاب يضع الفصل الأول «الأعداد حتى ١٠» بداية من الصفحة ٦.
 
