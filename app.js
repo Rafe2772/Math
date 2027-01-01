@@ -60,30 +60,54 @@ function renderMarkdown(markdown) {
   return out;
 }
 
+function normalizeQuizNumber(value) {
+  const digits = {"٠":"0","١":"1","٢":"2","٣":"3","٤":"4","٥":"5","٦":"6","٧":"7","٨":"8","٩":"9"};
+  return Number(String(value).replace(/[٠-٩]/g, d => digits[d]));
+}
 function extractInteractiveQuiz(markdown) {
-  const section = markdown.match(/^## 📝 اختبار سريع\\s*\\n([\\s\\S]*?)(?=^##\\s|$(?![\\s\\S]))/m);
-  if (!section) return [];
+  const lines = markdown.split(/\r?\n/);
+  const headingIndex = lines.findIndex(line => /^##\s/.test(line) && /(?:اختبار|اختبر\s+نفسك)/.test(line));
+  if (headingIndex < 0) return [];
+  let endIndex = lines.findIndex((line, i) => i > headingIndex && /^##\s/.test(line));
+  if (endIndex < 0) endIndex = lines.length;
+  const sectionLines = lines.slice(headingIndex + 1, endIndex);
   const questions = [];
-  const chunks = section[1].split(/(?=^\\d+[.)]\\s)/m).filter(Boolean);
-  for (const chunk of chunks) {
-    const lines = chunk.split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean);
-    const qline = lines.shift() || "";
-    const question = qline.replace(/^\\d+[.)]\\s*/, "").replace(/\\*\\*/g,"").trim();
-    const options = lines.map(line=>line.match(/^[-*]\\s*(?:\\*\\*)?([أبج])(?:\\*\\*)?[).：:]\\s*(.+)$/))
-      .filter(Boolean).map(m=>({key:m[1],text:m[2].replace(/\\*\\*/g,"").trim()}));
-    if (question && options.length >= 2) questions.push({question,options});
+  let current = null;
+  for (const rawLine of sectionLines) {
+    const line = rawLine.trim();
+    const numberMatch = line.match(/^(?:\*\*)?([0-9٠-٩]+)[.)、-]\s*(.+?)(?:\*\*)?$/);
+    if (numberMatch) {
+      if (current && current.options.length >= 2) questions.push(current);
+      current = {number: normalizeQuizNumber(numberMatch[1]), question: numberMatch[2].replace(/\*\*/g, "").trim(), options: []};
+      continue;
+    }
+    if (!current || !line) continue;
+    const optionMatch = line.match(/^[-*]\s*(?:\*\*)?([أبجدهـ])(?:\*\*)?[).、:：-]\s*(.+)$/);
+    if (optionMatch) current.options.push({key: optionMatch[1], text: optionMatch[2].replace(/\*\*/g, "").trim()});
   }
-  const answerSection = markdown.match(/^### الاختبار السريع\\s*\\n([\\s\\S]*?)(?=^##\\s|$(?![\\s\\S]))/m);
+  if (current && current.options.length >= 2) questions.push(current);
+  if (!questions.length) return [];
+
+  const answerStart = lines.findIndex((line, i) => i > endIndex && /^#{1,3}\s/.test(line) && /الإجابات|الإجابة النموذجية|الإجابات النموذجية/.test(line));
+  const answerText = answerStart >= 0 ? lines.slice(answerStart + 1).join("\n") : lines.slice(endIndex).join("\n");
   const answers = {};
-  if (answerSection) {
-    for (const m of answerSection[1].matchAll(/^\\s*(\\d+)[.)]\\s*\\*\\*([أبج])\\*\\*/gm)) answers[Number(m[1])-1] = m[2];
+  for (const line of answerText.split(/\r?\n/)) {
+    let match = line.match(/^\s*(?:[-*]\s*)?([0-9٠-٩]+)[.)、-]\s*(?:\*\*)?([أبجدهـ])(?:\*\*)?/);
+    if (!match) match = line.match(/^\s*(?:[-*]\s*)?([0-9٠-٩]+)\s*[-:：]\s*([أبجدهـ])(?:\s|[)،,؛.]|$)/);
+    if (match) answers[normalizeQuizNumber(match[1])] = match[2];
   }
-  return questions.map((q,i)=>({...q,answer:answers[i] || null}));
+  // Supports compact answer keys such as: ١) ج، ٢) ب، ٣) أ
+  const compact = answerText.matchAll(/([0-9٠-٩]+)\s*[.)、-]\s*([أبجدهـ])(?=\s*(?:[،,؛.]|$))/g);
+  for (const match of compact) answers[normalizeQuizNumber(match[1])] = match[2];
+
+  const result = questions.map(q => ({...q, answer: answers[q.number] || null}));
+  // Never replace a written test with an interactive one unless every answer is verified.
+  return result.every(q => q.answer && q.options.some(o => o.key === q.answer)) ? result : [];
 }
 function removeWrittenQuizAndKey(markdown) {
   return markdown
-    .replace(/^## 📝 اختبار سريع\\s*\\n[\\s\\S]*?(?=^##\\s|$(?![\\s\\S]))/m, "")
-    .replace(/^## ✅ الإجابات النموذجية مع السبب\\s*\\n[\\s\\S]*?(?=^##\\s|$(?![\\s\\S]))/m, "");
+    .replace(/^##\s[^\n]*(?:اختبار|اختبر\s+نفسك)[^\n]*\n[\s\S]*?(?=^##\s|$(?![\s\S]))/m, "")
+    .replace(/^##\s[^\n]*(?:الإجابات النموذجية|الإجابات)\s*[^\n]*\n[\s\S]*?(?=^##\s|$(?![\s\S]))/m, "");
 }
 function renderInteractiveQuiz(questions) {
   if (!questions.length) return "";
