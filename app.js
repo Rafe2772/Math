@@ -59,9 +59,22 @@ function renderMarkdown(markdown) {
   closeList();
   return out;
 }
+function getNavigationLabel(step) {
+  if (step.type === "home") return "الرئيسية";
+  if (step.type === "grade") return step.grade.name;
+  if (step.type === "term" || step.type === "chapter" || step.type === "lesson") return step.title;
+  return "";
+}
+function renderBreadcrumb() {
+  const labels = navigation.map(getNavigationLabel).filter(Boolean);
+  return `<nav class="learning-breadcrumb" aria-label="مسار التصفح">${labels.map((label,index) =>
+    `<span class="breadcrumb-item${index === labels.length-1 ? " current" : ""}">${escapeHtml(label)}</span>`
+  ).join("<span class='breadcrumb-separator' aria-hidden='true'>‹</span>")}</nav>`;
+}
 function showPanel(title, subtitle, body, actions = "") {
   panel.hidden = false;
   panel.innerHTML = `
+    ${renderBreadcrumb()}
     <div class="learning-top">
       <div><span class="eyebrow">رياضيات ببساطة</span><h2>${escapeHtml(title)}</h2><p>${escapeHtml(subtitle || "")}</p></div>
       <button class="back-btn" id="backButton" type="button">رجوع ←</button>
@@ -104,8 +117,8 @@ async function openGrade(grade) {
   try {
     const readme = await getText(base + "/README.md");
     const terms = [{title:"الفصل الدراسي الأول", path:base, available:true}];
-    showPanel(grade.name, "اختر الفصل الدراسي", terms.map(t=>`<button class="learning-card" data-path="${escapeHtml(t.path)}" data-title="${escapeHtml(t.title)}"><span class="card-icon">📘</span><span><strong>${escapeHtml(t.title)}</strong><small>عرض الفصول والدروس</small></span><b>←</b></button>`).join(""));
     navigation.push({type:"grade", grade, base, readme});
+    showPanel(grade.name, "اختر الفصل الدراسي", terms.map(t=>`<button class="learning-card" data-path="${escapeHtml(t.path)}" data-title="${escapeHtml(t.title)}"><span class="card-icon">📘</span><span><strong>${escapeHtml(t.title)}</strong><small>عرض الفصول والدروس</small></span><b>←</b></button>`).join(""));
     panel.querySelectorAll("[data-path]").forEach(btn=>btn.addEventListener("click",()=>openTerm(btn.dataset.path, btn.dataset.title)));
   } catch (error) {
     showPanel(grade.name, "المحتوى غير متاح حاليًا", "<p>لم نتمكن من تحميل محتوى هذا الصف. حاول مرة أخرى بعد قليل.</p>");
