@@ -59,6 +59,83 @@ function renderMarkdown(markdown) {
   closeList();
   return out;
 }
+
+function extractInteractiveQuiz(markdown) {
+  const section = markdown.match(/^## 📝 اختبار سريع\\s*\\n([\\s\\S]*?)(?=^##\\s|$(?![\\s\\S]))/m);
+  if (!section) return [];
+  const questions = [];
+  const chunks = section[1].split(/(?=^\\d+[.)]\\s)/m).filter(Boolean);
+  for (const chunk of chunks) {
+    const lines = chunk.split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean);
+    const qline = lines.shift() || "";
+    const question = qline.replace(/^\\d+[.)]\\s*/, "").replace(/\\*\\*/g,"").trim();
+    const options = lines.map(line=>line.match(/^[-*]\\s*(?:\\*\\*)?([أبج])(?:\\*\\*)?[).：:]\\s*(.+)$/))
+      .filter(Boolean).map(m=>({key:m[1],text:m[2].replace(/\\*\\*/g,"").trim()}));
+    if (question && options.length >= 2) questions.push({question,options});
+  }
+  const answerSection = markdown.match(/^### الاختبار السريع\\s*\\n([\\s\\S]*?)(?=^##\\s|$(?![\\s\\S]))/m);
+  const answers = {};
+  if (answerSection) {
+    for (const m of answerSection[1].matchAll(/^\\s*(\\d+)[.)]\\s*\\*\\*([أبج])\\*\\*/gm)) answers[Number(m[1])-1] = m[2];
+  }
+  return questions.map((q,i)=>({...q,answer:answers[i] || null}));
+}
+function removeWrittenQuizAndKey(markdown) {
+  return markdown
+    .replace(/^## 📝 اختبار سريع\\s*\\n[\\s\\S]*?(?=^##\\s|$(?![\\s\\S]))/m, "")
+    .replace(/^## ✅ الإجابات النموذجية مع السبب\\s*\\n[\\s\\S]*?(?=^##\\s|$(?![\\s\\S]))/m, "");
+}
+function renderInteractiveQuiz(questions) {
+  if (!questions.length) return "";
+  return `<section class="interactive-quiz" id="interactiveQuiz" aria-label="اختبار تفاعلي">
+    <div class="quiz-heading"><span>🎯 اختبر نفسك</span><small>اختر إجابة واحدة لكل سؤال</small></div>
+    <div class="quiz-progress"><span id="quizProgressText">السؤال ١ من ${questions.length}</span><div><i id="quizProgressBar"></i></div></div>
+    <div id="quizQuestion" class="quiz-question"></div>
+    <div id="quizFeedback" class="quiz-feedback" aria-live="polite"></div>
+    <div class="quiz-controls"><button type="button" id="quizNext" disabled>السؤال التالي ←</button></div>
+    <div id="quizResult" class="quiz-result" hidden></div>
+  </section>`;
+}
+function activateInteractiveQuiz(questions) {
+  if (!questions.length) return;
+  const root = document.getElementById("interactiveQuiz");
+  if (!root) return;
+  let index = 0, score = 0, answered = false;
+  const questionBox=root.querySelector("#quizQuestion"), feedback=root.querySelector("#quizFeedback");
+  const next=root.querySelector("#quizNext"), result=root.querySelector("#quizResult");
+  const progressText=root.querySelector("#quizProgressText"), progressBar=root.querySelector("#quizProgressBar");
+  function draw() {
+    answered=false; feedback.textContent=""; feedback.className="quiz-feedback"; next.disabled=true;
+    progressText.textContent=`السؤال ${index+1} من ${questions.length}`;
+    progressBar.style.width=((index)/questions.length*100)+"%";
+    const q=questions[index];
+    questionBox.innerHTML=`<h3>${index+1}. ${escapeHtml(q.question)}</h3><div class="quiz-options">${q.options.map((o,i)=>`<button type="button" class="quiz-option" data-answer="${escapeHtml(o.key)}"><span>${["أ","ب","ج"][i] || i+1}</span>${escapeHtml(o.text)}</button>`).join("")}</div>`;
+    questionBox.querySelectorAll(".quiz-option").forEach(btn=>btn.addEventListener("click",()=>{
+      if(answered)return; answered=true;
+      const correct=q.answer;
+      questionBox.querySelectorAll(".quiz-option").forEach(option=>{
+        option.disabled=true;
+        if(correct && option.dataset.answer===correct) option.classList.add("correct");
+        else if(option===btn) option.classList.add("wrong");
+      });
+      if(correct && btn.dataset.answer===correct){score++;feedback.textContent="إجابة صحيحة! أحسنت 👏";feedback.classList.add("is-correct");}
+      else {feedback.textContent=correct ? "إجابة غير صحيحة. راجع الاختيار المميز بالأخضر." : "تم تسجيل إجابتك.";feedback.classList.add("is-wrong");}
+      next.disabled=false;
+      next.textContent=index===questions.length-1?"عرض النتيجة":"السؤال التالي ←";
+    }));
+  }
+  next.addEventListener("click",()=>{
+    if(!answered)return;
+    if(index<questions.length-1){index++;draw();return;}
+    questionBox.hidden=true;feedback.hidden=true;next.hidden=true;
+    progressBar.style.width="100%";progressText.textContent="اكتمل الاختبار";
+    const percent=Math.round(score/questions.length*100);
+    result.hidden=false;result.innerHTML=`<div class="quiz-score">⭐</div><h3>انتهى الاختبار!</h3><strong>${score} من ${questions.length}</strong><p>درجتك ${percent}٪</p><button type="button" id="quizRetry">إعادة الاختبار</button>`;
+    result.querySelector("#quizRetry").addEventListener("click",()=>{index=0;score=0;questionBox.hidden=false;feedback.hidden=false;next.hidden=false;result.hidden=true;draw();});
+  });
+  draw();
+}
+
 function getNavigationLabel(step) {
   if (step.type === "home") return "الرئيسية";
   if (step.type === "grade") return step.grade.name;
@@ -160,8 +237,11 @@ async function openLesson(path, title) {
   try {
     const md = await getText(path);
     navigation.push({type:"lesson", path, title});
-    const content = renderMarkdown(md);
+    const quiz = extractInteractiveQuiz(md);
+    const studentMarkdown = removeWrittenQuizAndKey(md);
+    const content = renderMarkdown(studentMarkdown) + renderInteractiveQuiz(quiz);
     showPanel(title, "اقرأ الشرح، ثم حل الأمثلة والتدريبات واختبر نفسك.", content);
+    activateInteractiveQuiz(quiz);
   } catch(error) { showPanel(title,"تعذر تحميل الدرس","<p>لم نتمكن من فتح الدرس حاليًا.</p>"); }
 }
 function goBack() {
