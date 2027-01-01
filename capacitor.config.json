@@ -1,0 +1,8 @@
+{
+  "appId": "com.rafe.mathbebasata",
+  "appName": "رياضيات ببساطة",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
