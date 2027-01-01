@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123b72">
+  <meta name="description" content="رياضيات ببساطة: تعلم الرياضيات من الصف الأول الابتدائي حتى الثالث الإعدادي.">
+  <title>رياضيات ببساطة | تعلم الرياضيات بسهولة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="رياضيات ببساطة - الرئيسية">
+      <span class="brand-mark">π</span>
+      <span>رياضيات <b>ببساطة</b></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="mainNav">
+      <a href="#home">الرئيسية</a>
+      <a href="#grades">الصفوف الدراسية</a>
+      <a href="#features">مميزات التطبيق</a>
+      <a href="#about">عن التطبيق</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <span class="eyebrow">رحلتك نحو التفوق تبدأ من هنا</span>
+        <h1>الرياضيات أسهل<br><span>مما تتخيل!</span></h1>
+        <p>اتعلم خطوة بخطوة، افهم القاعدة، حل بنفسك، واكتشف إن التفوق في الرياضيات ممكن وبسيط.</p>
+        <a class="primary-btn" href="#grades">اختار صفك وابدأ التعلم <span>←</span></a>
+        <div class="hero-note"><span>✓</span> شرح مبسط • أمثلة محلولة • تدريبات وامتحانات</div>
+      </div>
+      <div class="hero-art" aria-label="رموز رياضية">
+        <div class="math-orbit orbit-one"></div>
+        <div class="math-orbit orbit-two"></div>
+        <span class="math-symbol symbol-one">+</span>
+        <span class="math-symbol symbol-two">÷</span>
+        <span class="math-symbol symbol-three">π</span>
+        <span class="math-symbol symbol-four">x²</span>
+        <div class="math-card"><strong>2 + 3 = 5</strong><small>كل مسألة ليها حل!</small></div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="محتوى التطبيق">
+      <div><strong>9</strong><span>صفوف دراسية</span></div>
+      <div><strong>2</strong><span>مرحلتان تعليميتان</span></div>
+      <div><strong>100%</strong><span>تعلم خطوة بخطوة</span></div>
+    </section>
+
+    <section class="section grades-section" id="grades">
+      <div class="section-heading">
+        <span class="eyebrow">ابدأ من مستواك</span>
+        <h2>اختار <span>صفك الدراسي</span></h2>
+        <p>حدد الصف الدراسي للوصول إلى المحتوى المخصص لك.</p>
+      </div>
+      <div class="stage-label"><span>01</span><h3>المرحلة الابتدائية</h3></div>
+      <div class="grade-grid" id="primaryGrades"></div>
+      <div class="stage-label middle-stage"><span>02</span><h3>المرحلة الإعدادية</h3></div>
+      <div class="grade-grid" id="prepGrades"></div>
+      <p class="selection-message" id="selectionMessage" role="status">اختار صفك لبدء رحلتك التعليمية.</p>
+    </section>
+
+    <section class="features-section" id="features">
+      <div class="section-heading">
+        <span class="eyebrow">كل ما تحتاجه في مكان واحد</span>
+        <h2>اتعلم وافهم و<span>اتدرب</span></h2>
+        <p>أدوات متنوعة تساعدك على الفهم والتطبيق والاستعداد للامتحان.</p>
+      </div>
+      <div class="features-grid">
+        <article class="feature-card"><span class="feature-icon">📘</span><h3>شرح مبسط</h3><p>شرح كتابي منظم للأفكار والقواعد بأسلوب سهل وواضح.</p></article>
+        <article class="feature-card"><span class="feature-icon">✍️</span><h3>أمثلة محلولة</h3><p>شوف طريقة الحل خطوة بخطوة وافهم سبب كل خطوة.</p></article>
+        <article class="feature-card"><span class="feature-icon">🧩</span><h3>تدريبات متنوعة</h3><p>أسئلة متدرجة تساعدك تثبت المعلومة وتكتسب مهارة الحل.</p></article>
+        <article class="feature-card"><span class="feature-icon">📝</span><h3>امتحانات اختيارية</h3><p>اختبر نفسك في نماذج تفاعلية واعرف نتيجتك فورًا.</p></article>
+        <article class="feature-card"><span class="feature-icon">📚</span><h3>مراجعات وقوانين</h3><p>راجع أهم الأفكار والقوانين الرياضية قبل الامتحان.</p></article>
+        <article class="feature-card"><span class="feature-icon">📈</span><h3>متابعة التقدم</h3><p>تابع أداءك واعرف الجوانب التي تحتاج إلى مزيد من التدريب.</p></article>
+      </div>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="about-mark">π</div>
+      <div><span class="eyebrow">رياضيات ببساطة</span><h2>هدفنا إنك <span>تحب الرياضيات</span></h2><p>مساحة تعليمية تجمع الشرح والتدريب والتقييم، وتساعد الطالب على بناء فهم قوي للرياضيات من الصف الأول الابتدائي حتى الصف الثالث الإعدادي.</p></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">رياضيات ببساطة 📐</div>
+    <p>إعداد وتقديم</p>
+    <strong>مستر محمد رافع عبد الله عبدالونيس</strong>
+    <small>© <span id="year"></span> جميع الحقوق محفوظة</small>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
