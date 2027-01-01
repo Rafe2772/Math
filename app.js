@@ -196,14 +196,21 @@ const prepContainer = document.getElementById("prepGrades");
 grades.filter(g=>g.stage==="primary").forEach(g=>primaryContainer.appendChild(makeGradeCard(g)));
 grades.filter(g=>g.stage==="prep").forEach(g=>prepContainer.appendChild(makeGradeCard(g)));
 const menuToggle = document.getElementById("menuToggle");
-// عناصر القائمة والسنة اختيارية في واجهة التطبيق الداخلية.
 const mainNav = document.getElementById("mainNav");
 if (menuToggle && mainNav) {
   menuToggle.addEventListener("click", () => {
-    const isOpen = mainNav.classList.toggle("open");
-    menuToggle.setAttribute("aria-expanded",String(isOpen));
+    const isOpen = mainNav.hidden;
+    mainNav.hidden = !isOpen;
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.setAttribute("aria-label", isOpen ? "إغلاق القائمة" : "فتح القائمة");
+    menuToggle.textContent = isOpen ? "×" : "☰";
   });
-  mainNav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{mainNav.classList.remove("open");menuToggle.setAttribute("aria-expanded","false");}));
+  mainNav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+    mainNav.hidden = true;
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "فتح القائمة");
+    menuToggle.textContent = "☰";
+  }));
 }
 const yearElement = document.getElementById("year");
 if (yearElement) yearElement.textContent = new Date().getFullYear();
