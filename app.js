@@ -165,7 +165,15 @@ function goBack() {
     showPanel(previous.title,"اختر الفصل الذي تريد مذاكرته","<div class='learning-grid'>"+chapters.map((x,i)=>`<button class="learning-card" data-path="${escapeHtml(x.path)}" data-title="${escapeHtml(x.title)}"><span class="card-icon">📗</span><span><strong>${escapeHtml(x.title)}</strong><small>الفصل ${i+1}</small></span><b>←</b></button>`).join("")+"</div>");
     panel.querySelectorAll("[data-path]").forEach(btn=>btn.addEventListener("click",()=>openChapter(btn.dataset.path,btn.dataset.title)));
   } else if (previous.type === "chapter") {
-    openChapter(previous.readmePath,previous.title);
+    const folder = previous.readmePath.substring(0, previous.readmePath.lastIndexOf("/"));
+    const lessons = extractMarkdownLinks(previous.md, folder).filter(x=>/lesson.*\\.md$/i.test(x.path));
+    if (!lessons.length) {
+      showPanel(previous.title, "خريطة الفصل ومهاراته", renderMarkdown(previous.md) + "<div class='notice-box'>هذا الفصل موجود في خريطة المنهج، لكن ملفات شرح الدروس التفصيلية لم تُجهز بعد. لن نعرض محتوى غير مكتمل على أنه درس جاهز.</div>");
+    } else {
+      const cards = lessons.map(item=>`<button class="learning-card" data-lesson="${escapeHtml(item.path)}" data-title="${escapeHtml(item.title)}"><span class="card-icon">✏️</span><span><strong>${escapeHtml(item.title)}</strong><small>شرح وأمثلة وتدريبات واختبار</small></span><b>←</b></button>`).join("");
+      showPanel(previous.title, "اختر الدرس للبدء", "<div class='learning-grid'>" + cards + "</div>");
+      panel.querySelectorAll("[data-lesson]").forEach(btn=>btn.addEventListener("click",()=>openLesson(btn.dataset.lesson,btn.dataset.title)));
+    }
   }
 }
 const makeGradeCard = (grade) => {
