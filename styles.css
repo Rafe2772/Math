@@ -29,3 +29,18 @@
 .notice-box{padding:14px;margin:20px 0;background:#fff8e9;border-right:4px solid #d6a640;border-radius:10px;color:#684d1d;font-size:13px}
 .loading-line{padding:35px;text-align:center;color:#1769c2;font-weight:800}
 @media(max-width:650px){.learning-panel{margin:20px 12px 45px;padding:16px;border-radius:16px}.learning-grid{grid-template-columns:1fr}.learning-card{padding:13px}.learning-body{font-size:14px}.learning-top{align-items:flex-start}}
+
+
+/* مظهر التطبيق على الهاتف والشاشات */
+.app-home-art{display:flex;align-items:center;justify-content:center;min-height:330px}
+.app-preview{width:min(340px,90%);padding:20px;border:1px solid rgba(255,255,255,.35);border-radius:27px;background:linear-gradient(155deg,#173f76,#09264d);box-shadow:0 25px 65px rgba(3,22,48,.3);color:#fff;transform:rotate(-2deg);position:relative;overflow:hidden}
+.app-preview:before{content:"";position:absolute;width:190px;height:190px;border:1px solid rgba(221,177,87,.25);border-radius:50%;left:-65px;bottom:-95px}
+.preview-top{display:flex;align-items:center;gap:9px;font-weight:800;font-size:14px;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.14)}
+.preview-symbol{width:35px;height:35px;border-radius:11px;display:grid;place-items:center;background:#d8aa4c;color:#102e56;font-size:24px}
+.preview-menu{margin-right:auto;font-size:22px;color:#e4bd6a}
+.preview-welcome{margin-top:25px;color:#e8c77f;font-size:13px}
+.preview-title{font-size:22px;font-weight:800;line-height:1.6;margin:7px 0 20px}
+.preview-start{background:#d8aa4c;color:#102e56;border-radius:13px;padding:13px 15px;font-weight:800;display:flex;justify-content:space-between}
+.preview-subjects{display:flex;justify-content:space-between;gap:6px;margin-top:19px;font-size:11px;color:#eaf1fb}
+.preview-subjects span{background:rgba(255,255,255,.1);padding:9px 7px;border-radius:9px}
+@media(max-width:700px){.app-home-art{min-height:280px}.app-preview{transform:none;width:min(320px,94%)}}
