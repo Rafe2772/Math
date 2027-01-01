@@ -203,3 +203,11 @@ menuToggle.addEventListener("click", () => {
 });
 mainNav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{mainNav.classList.remove("open");menuToggle.setAttribute("aria-expanded","false");}));
 document.getElementById("year").textContent = new Date().getFullYear();
+
+
+// تسجيل التطبيق كـ PWA ليعمل بواجهة مستقلة قابلة للتثبيت على الهاتف.
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(error => console.warn("تعذر تفعيل وضع التطبيق:", error));
+  });
+}
