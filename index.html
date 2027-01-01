@@ -1,98 +1,40 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#123b72">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <meta name="description" content="رياضيات ببساطة: تعلم الرياضيات من الصف الأول الابتدائي حتى الثالث الإعدادي.">
-  <title>رياضيات ببساطة | تعلم الرياضيات بسهولة</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#082c61"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<meta name="description" content="مستر الرياضيات - تعلم وتدرب وتفوق في الرياضيات">
+<title>مستر الرياضيات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css">
 </head>
-<body>
-  <header class="site-header">
-    <a class="brand" href="#" aria-label="رياضيات ببساطة - الرئيسية">
-      <span class="brand-mark">π</span>
-      <span>رياضيات <b>ببساطة</b></span>
-    </a>
-    <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة" aria-expanded="false">☰</button>
-    <nav class="main-nav" id="mainNav">
-      <a href="#home">الرئيسية</a>
-      <a href="#grades">الصفوف الدراسية</a>
-      <a href="#features">مميزات التطبيق</a>
-      <a href="#about">عن التطبيق</a>
-    </nav>
-  </header>
-
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-content">
-        <span class="eyebrow">رحلتك نحو التفوق تبدأ من هنا</span>
-        <h1>الرياضيات أسهل<br><span>مما تتخيل!</span></h1>
-        <p>اتعلم خطوة بخطوة، افهم القاعدة، حل بنفسك، واكتشف إن التفوق في الرياضيات ممكن وبسيط.</p>
-        <a class="primary-btn" href="#grades">افتح التطبيق وابدأ التعلم <span>←</span></a>
-        <div class="hero-note"><span>✓</span> شرح مبسط • أمثلة محلولة • تدريبات وامتحانات</div>
-      </div>
-      <div class="hero-art app-home-art" aria-label="واجهة تطبيق رياضيات ببساطة">
-        <div class="app-preview"><div class="preview-top"><span class="preview-symbol">π</span><span>رياضيات ببساطة</span><span class="preview-menu">⋮</span></div><div class="preview-welcome">أهلاً بيك يا بطل 👋</div><div class="preview-title">جاهز تتفوق في الرياضيات؟</div><div class="preview-start">ابدأ التعلم <b>←</b></div><div class="preview-subjects"><span>📘 شرح</span><span>✍️ تدريبات</span><span>🏆 اختبارات</span></div></div>
-      </div>
-    </section>
-
-    <section class="stats" aria-label="محتوى التطبيق">
-      <div><strong>9</strong><span>صفوف دراسية</span></div>
-      <div><strong>2</strong><span>مرحلتان تعليميتان</span></div>
-      <div><strong>100%</strong><span>تعلم خطوة بخطوة</span></div>
-    </section>
-
-    <section class="section grades-section" id="grades">
-      <div class="section-heading">
-        <span class="eyebrow">ابدأ من مستواك</span>
-        <h2>اختار <span>صفك الدراسي</span></h2>
-        <p>حدد الصف الدراسي للوصول إلى المحتوى المخصص لك.</p>
-      </div>
-      <div class="stage-label"><span>01</span><h3>المرحلة الابتدائية</h3></div>
-      <div class="grade-grid" id="primaryGrades"></div>
-      <div class="stage-label middle-stage"><span>02</span><h3>المرحلة الإعدادية</h3></div>
-      <div class="grade-grid" id="prepGrades"></div>
-      <p class="selection-message" id="selectionMessage" role="status">اختار صفك لبدء رحلتك التعليمية.</p>
-      <section class="learning-panel" id="learningPanel" aria-live="polite" hidden></section>
-    </section>
-
-    <section class="features-section" id="features">
-      <div class="section-heading">
-        <span class="eyebrow">كل ما تحتاجه في مكان واحد</span>
-        <h2>اتعلم وافهم و<span>اتدرب</span></h2>
-        <p>أدوات متنوعة تساعدك على الفهم والتطبيق والاستعداد للامتحان.</p>
-      </div>
-      <div class="features-grid">
-        <article class="feature-card"><span class="feature-icon">📘</span><h3>شرح مبسط</h3><p>شرح كتابي منظم للأفكار والقواعد بأسلوب سهل وواضح.</p></article>
-        <article class="feature-card"><span class="feature-icon">✍️</span><h3>أمثلة محلولة</h3><p>شوف طريقة الحل خطوة بخطوة وافهم سبب كل خطوة.</p></article>
-        <article class="feature-card"><span class="feature-icon">🧩</span><h3>تدريبات متنوعة</h3><p>أسئلة متدرجة تساعدك تثبت المعلومة وتكتسب مهارة الحل.</p></article>
-        <article class="feature-card"><span class="feature-icon">📝</span><h3>امتحانات اختيارية</h3><p>اختبر نفسك في نماذج تفاعلية واعرف نتيجتك فورًا.</p></article>
-        <article class="feature-card"><span class="feature-icon">📚</span><h3>مراجعات وقوانين</h3><p>راجع أهم الأفكار والقوانين الرياضية قبل الامتحان.</p></article>
-        <article class="feature-card"><span class="feature-icon">📈</span><h3>متابعة التقدم</h3><p>تابع أداءك واعرف الجوانب التي تحتاج إلى مزيد من التدريب.</p></article>
-      </div>
-    </section>
-
-    <section class="about-section" id="about">
-      <div class="about-mark">π</div>
-      <div><span class="eyebrow">رياضيات ببساطة</span><h2>هدفنا إنك <span>تحب الرياضيات</span></h2><p>مساحة تعليمية تجمع الشرح والتدريب والتقييم، وتساعد الطالب على بناء فهم قوي للرياضيات من الصف الأول الابتدائي حتى الصف الثالث الإعدادي.</p></div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="footer-brand">رياضيات ببساطة 📐</div>
-    <p>إعداد وتقديم</p>
-    <strong>مستر محمد رافع عبد الله عبدالونيس</strong>
-    <small>© <span id="year"></span> جميع الحقوق محفوظة</small>
-  </footer>
-  <script src="app.js"></script>
-</body>
-</html>
+<body class="app-shell">
+<header class="app-bar">
+  <button class="icon-button" id="menuToggle" aria-label="القائمة">☰</button>
+  <div class="app-bar-title">مستر الرياضيات</div>
+  <button class="icon-button" aria-label="الإشعارات">♧</button>
+</header>
+<main class="dashboard">
+  <section class="dashboard-hero">
+    <div class="teacher-frame"><div class="teacher-placeholder">مـ</div></div>
+    <div class="dashboard-brand"><h1>رياضيات</h1><div class="gold-ribbon">ببساطة</div><p>تعلم .. تدرب .. تتفوق</p></div>
+    <div class="math-decoration graph">y<br>⌁<br>x</div>
+    <div class="math-decoration equation">a² + b² = c²</div>
+  </section>
+  <section class="grade-picker" id="grades">
+    <div class="grade-grid app-grade-grid" id="primaryGrades"></div>
+    <div class="grade-grid app-grade-grid" id="prepGrades"></div>
+  </section>
+  <div class="selection-message" id="selectionMessage">اختار صفك وابدأ رحلة التفوق</div>
+  <section class="learning-panel" id="learningPanel" aria-live="polite" hidden></section>
+  <nav class="app-bottom-nav">
+    <a href="#grades"><span>⚙</span>الإعدادات</a>
+    <a href="#about"><span>ⓘ</span>حول التطبيق</a>
+    <a href="#grades"><span>★</span>تقييم التطبيق</a>
+    <a href="#grades"><span>▥</span>متابعة الأداء</a>
+  </nav>
+  <section id="about" class="app-about"><span>إعداد وتقديم</span><strong>مستر/ محمد رافع عبدالله عبدالونيس</strong></section>
+</main>
+<script src="app.js"></script>
+</body></html>
