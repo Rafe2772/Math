@@ -196,13 +196,17 @@ const prepContainer = document.getElementById("prepGrades");
 grades.filter(g=>g.stage==="primary").forEach(g=>primaryContainer.appendChild(makeGradeCard(g)));
 grades.filter(g=>g.stage==="prep").forEach(g=>prepContainer.appendChild(makeGradeCard(g)));
 const menuToggle = document.getElementById("menuToggle");
+// عناصر القائمة والسنة اختيارية في واجهة التطبيق الداخلية.
 const mainNav = document.getElementById("mainNav");
-menuToggle.addEventListener("click", () => {
-  const isOpen = mainNav.classList.toggle("open");
-  menuToggle.setAttribute("aria-expanded",String(isOpen));
-});
-mainNav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{mainNav.classList.remove("open");menuToggle.setAttribute("aria-expanded","false");}));
-document.getElementById("year").textContent = new Date().getFullYear();
+if (menuToggle && mainNav) {
+  menuToggle.addEventListener("click", () => {
+    const isOpen = mainNav.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded",String(isOpen));
+  });
+  mainNav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{mainNav.classList.remove("open");menuToggle.setAttribute("aria-expanded","false");}));
+}
+const yearElement = document.getElementById("year");
+if (yearElement) yearElement.textContent = new Date().getFullYear();
 
 
 // تسجيل التطبيق كـ PWA ليعمل بواجهة مستقلة قابلة للتثبيت على الهاتف.
